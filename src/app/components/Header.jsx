@@ -1,0 +1,89 @@
+"use client";
+
+import React, { useState } from "react"; 
+import { useRouter } from "next/navigation";
+import { Menu, X } from "lucide-react";
+
+export default function Header() {
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const menuItems = [
+    { name: "Home", path: "/" },
+    { name: "Add Money", path: "/add-money" },
+    { name: "Donate", path: "/donate" },
+    { name: "Gallery", path: "/gallery" },
+    { name: "Blog", path: "/blog" },
+    { name: "About", path: "/about" },
+    { name: "Contact", path: "/contact" },
+  ];
+
+  const handleNavigate = (path) => {
+    router.push(path);
+    setIsOpen(false);
+  };
+
+  return (
+    <header className="bg-white shadow-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+        <div className="flex-shrink-0">
+          <button
+            onClick={() => router.push("/")}
+            className="text-2xl hover:shadow px-3 py-2 hover:text-green-800 font-bold text-green-600"
+          >
+            E-Donation
+          </button>
+        </div>
+
+        <nav className="hidden md:flex space-x-5 text-xl ">
+          {menuItems.map((item) => (
+            <HeaderButton
+              key={item.name}
+              label={item.name}
+              path={item.path}
+              router={router}
+            />
+          ))}
+        </nav>
+
+        <div className="md:hidden flex items-center">
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="text-gray-700 hover:text-green-600 focus:outline-none "
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="md:hidden bg-white shadow-md">
+          <nav className="flex flex-col space-y-2 p-4">
+            {menuItems.map((item) => (
+              <HeaderButton
+                key={item.name}
+                label={item.name}
+                path={item.path}
+                router={router}
+                closeMenu={() => setIsOpen(false)}
+              />
+            ))}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+
+
+const HeaderButton = React.memo(({ label, path, router, closeMenu }) => (
+  <button
+    onClick={() => {
+      router.push(path);
+      if (closeMenu) closeMenu();
+    }}
+    className="text-gray-700 hover:text-green-600 font-bold text-left hover:shadow-md transition px-3 py-2 rounded-md text-lg focus:outline-none"
+  >
+    {label}
+  </button>
+));
