@@ -16,7 +16,6 @@ export default function VolunteerSection() {
             className="rounded-lg shadow-lg object-cover w-full h-full"
           />
         </div>
-
         <div className="w-full md:w-1/2 bg-white p-6 rounded-lg shadow-lg">
           <h2 className="text-3xl font-bold mb-6 text-green-600">
             Be A Volunteer Today

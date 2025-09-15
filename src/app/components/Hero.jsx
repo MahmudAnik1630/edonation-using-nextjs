@@ -36,7 +36,7 @@ export default function Home() {
   }, []);
 
   return (
-    <section className="relative w-full h-[80vh] overflow-hidden">
+    <section className="relative w-full min-h-[60vh] md:h-[80vh] overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={slide.id}
@@ -44,15 +44,13 @@ export default function Home() {
             index === current ? "opacity-100 z-10" : "opacity-0 z-0"
           }`}
         >
-          <div className="relative w-full h-full">
-            <Image
-              src={slide.src}
-              alt={slide.title}
-              fill
-              className="object-cover"
-              priority={index === 0}
-            />
-          </div>
+          <Image
+            src={slide.src}
+            alt={slide.title}
+            fill
+            className="object-cover"
+            priority={index === 0}
+          />
           <div className="absolute inset-0 bg-black/70 flex flex-col justify-center items-center text-center text-white px-4">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
               {slide.title}

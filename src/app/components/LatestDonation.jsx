@@ -8,25 +8,25 @@ const donations = [
     id: 1,
     src: "/images/donation.webp",
     title: "Education Fund",
-    description: "lorem Help provide education to underprivileged children",
+    description: "provide education to underprivileged children",
   },
   {
     id: 2,
     src: "/images/donation.webp",
     title: "Health Fund",
-    description: "lorem Help provide education to underprivileged children",
+    description: "Provide health support to communities in need",
   },
   {
     id: 3,
     src: "/images/donation.webp",
     title: "Food Fund",
-    description: "lorem Help provide education to underprivileged children",
+    description: "Help feed the hungry in need",
   },
   {
     id: 4,
     src: "/images/donation.webp",
     title: "Shelter Fund",
-    description: "lorem Help provide education to underprivileged children",
+    description: "Provide shelter for the homeless",
   },
 ];
 
@@ -34,7 +34,6 @@ export default function LatestDonation() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-12">
       <h2 className="text-3xl font-bold text-center mb-8">Latest Donations</h2>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {donations.map((donation) => (
           <div
