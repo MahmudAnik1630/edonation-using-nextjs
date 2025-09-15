@@ -10,12 +10,12 @@ export default function Header() {
 
   const menuItems = [
     { name: "Home", path: "/" },
-    { name: "Add Money", path: "/add-money" },
-    { name: "Donate", path: "/donate" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Blog", path: "/blog" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
+    { name: "Add Money", path: "/AddMoney" },
+    { name: "Donate", path: "/Donate" },
+    { name: "Gallery", path: "/Gallery" },
+    { name: "Blog", path: "/Blog" },
+    { name: "About", path: "/About" },
+    { name: "Contact", path: "/Contact" },
   ];
 
   const handleNavigate = (path) => {
@@ -28,7 +28,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
         <div className="flex-shrink-0">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => router.push("/Home")}
             className="text-2xl hover:shadow px-3 py-2 hover:text-green-800 font-bold text-green-600"
           >
             E-Donation

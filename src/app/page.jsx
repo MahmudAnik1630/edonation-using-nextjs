@@ -1,9 +1,14 @@
-import Image from "next/image";
+import React from 'react'
+import Home from './Home/page'
 
-export default function Home() {
+
+function page() {
   return (
-    <>
-      <h2>Body</h2>
-    </>
-  );
+    <div>
+
+     <Home />
+    </div>
+  )
 }
+
+export default page
