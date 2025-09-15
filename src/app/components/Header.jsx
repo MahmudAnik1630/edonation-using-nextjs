@@ -35,6 +35,13 @@ export default function Header() {
           </button>
         </div>
 
+        <div className="flex items-center gap-2">
+          <span className="text-gray-700 font-semibold">Balance:</span>
+          <div className="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full shadow-sm">
+            ৳0
+          </div>
+        </div>
+
         <nav className="hidden md:flex space-x-5 text-xl ">
           {menuItems.map((item) => (
             <HeaderButton
